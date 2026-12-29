@@ -1,0 +1,13 @@
+<launch>
+  <arg name="bag" default="$(find kitti_slam)/bags/kitti_drive_0013.bag"/>
+  <!-- Use simulated time from the rosbag -->
+  <param name="/use_sim_time" value="true"/>
+
+  <!-- Play the rosbag (with clock) -->
+  <node pkg="rosbag" type="play" name="bag_player" output="screen"
+        args="--clock &quot;$(arg bag)&quot;" />
+
+  <node pkg="kitti_slam" type="stereo_vo.py" name="stereo_vo" output="screen"/>
+  <node pkg="kitti_slam" type="ekf_optimization.py" name="ekf_optimization" output="screen" />
+  <node pkg="kitti_slam" type="evaluation_combined.py" name="evaluation_combined" output="screen" />
+</launch>
